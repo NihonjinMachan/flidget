@@ -1,0 +1,488 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05BCA60F34602E9F1E2CD490 /* FlightModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CB778E976498BBC84159863 /* FlightModels.swift */; };
+		10868A9BD05E415C1169EAF3 /* FlightAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44AF1D6890110C27C4BB92DB /* FlightAPI.swift */; };
+		1546CA738705F25B696A8EF8 /* FlightModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CB778E976498BBC84159863 /* FlightModels.swift */; };
+		1BAFE4E7F85C6C3620BDD556 /* FlidgetWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 57790E4ED26C2D591DBA2C15 /* FlidgetWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		31F04CED2204726DD5B195E4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2CEEE8C17107C2F9B4092E2 /* ContentView.swift */; };
+		3A549D60397A6AF684C823C1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 265BA62A2A3BC681A1F4EF4B /* Assets.xcassets */; };
+		3BB6F4E2C771FE004FD65DF2 /* RouteProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDDB116F791665A63B613A9 /* RouteProgressView.swift */; };
+		5F5199F41541CD655D534BFA /* SelectFlightIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5A25D337EB36FC03F84EAC /* SelectFlightIntent.swift */; };
+		71C03D1F837899E9D143D5A1 /* FlightAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44AF1D6890110C27C4BB92DB /* FlightAPI.swift */; };
+		78B60A4A6931122A3B6EDABC /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF791BF676535E8EABD2BB55 /* SharedStore.swift */; };
+		95EEB0F2FED6C945865A7963 /* FlightWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B697B84F91BB581BB17326B /* FlightWidgetBundle.swift */; };
+		969F19127BE0034DF2B8915E /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDF9316EF0ACDD0329C1C38B /* WidgetViews.swift */; };
+		98C3033B497420A2B399CB52 /* RouteProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDDB116F791665A63B613A9 /* RouteProgressView.swift */; };
+		A10CF25A3E511BF3C397E447 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF791BF676535E8EABD2BB55 /* SharedStore.swift */; };
+		A3DC1ACBE82D5BC562FD8E78 /* FlightWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEB1EBA102B3217B5CDA621E /* FlightWidget.swift */; };
+		E886FBD5C1C5634662F3CE60 /* FlidgetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2863CE26F8FC1BBB6FB5C225 /* FlidgetApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5C4BEDAD6712ACBF9B9B2DD1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3CEB57F4038979230E37DB3B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C283EC119BD455630D1DE41C;
+			remoteInfo = FlidgetWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		930A9D8E601EA5B27A4CD484 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1BAFE4E7F85C6C3620BDD556 /* FlidgetWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0CDDB116F791665A63B613A9 /* RouteProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteProgressView.swift; sourceTree = "<group>"; };
+		1B697B84F91BB581BB17326B /* FlightWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightWidgetBundle.swift; sourceTree = "<group>"; };
+		265BA62A2A3BC681A1F4EF4B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2863CE26F8FC1BBB6FB5C225 /* FlidgetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlidgetApp.swift; sourceTree = "<group>"; };
+		44AF1D6890110C27C4BB92DB /* FlightAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightAPI.swift; sourceTree = "<group>"; };
+		523AA6D019977E252FA3AB4D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		542EC76FE079B8CCF4665B4D /* Flidget.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Flidget.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		57790E4ED26C2D591DBA2C15 /* FlidgetWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FlidgetWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5CB778E976498BBC84159863 /* FlightModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightModels.swift; sourceTree = "<group>"; };
+		7BD4CE6C24391E9E49E9D073 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AEB1EBA102B3217B5CDA621E /* FlightWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightWidget.swift; sourceTree = "<group>"; };
+		BF791BF676535E8EABD2BB55 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
+		DDF9316EF0ACDD0329C1C38B /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
+		E2CEEE8C17107C2F9B4092E2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		ED5A25D337EB36FC03F84EAC /* SelectFlightIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectFlightIntent.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		32877DEABEAD304F51D5A9B6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				542EC76FE079B8CCF4665B4D /* Flidget.app */,
+				57790E4ED26C2D591DBA2C15 /* FlidgetWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		41FA547AFA88B2402AAE3E1A = {
+			isa = PBXGroup;
+			children = (
+				7AE4BA2879FA4B54555B0C0E /* Flidget */,
+				E46156075F41FB46E3FF26A5 /* FlidgetWidget */,
+				E69020398EACCAFCC99BEFAB /* Shared */,
+				32877DEABEAD304F51D5A9B6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7AE4BA2879FA4B54555B0C0E /* Flidget */ = {
+			isa = PBXGroup;
+			children = (
+				265BA62A2A3BC681A1F4EF4B /* Assets.xcassets */,
+				E2CEEE8C17107C2F9B4092E2 /* ContentView.swift */,
+				2863CE26F8FC1BBB6FB5C225 /* FlidgetApp.swift */,
+				7BD4CE6C24391E9E49E9D073 /* Info.plist */,
+			);
+			path = Flidget;
+			sourceTree = "<group>";
+		};
+		E46156075F41FB46E3FF26A5 /* FlidgetWidget */ = {
+			isa = PBXGroup;
+			children = (
+				AEB1EBA102B3217B5CDA621E /* FlightWidget.swift */,
+				1B697B84F91BB581BB17326B /* FlightWidgetBundle.swift */,
+				523AA6D019977E252FA3AB4D /* Info.plist */,
+				ED5A25D337EB36FC03F84EAC /* SelectFlightIntent.swift */,
+				DDF9316EF0ACDD0329C1C38B /* WidgetViews.swift */,
+			);
+			path = FlidgetWidget;
+			sourceTree = "<group>";
+		};
+		E69020398EACCAFCC99BEFAB /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				44AF1D6890110C27C4BB92DB /* FlightAPI.swift */,
+				5CB778E976498BBC84159863 /* FlightModels.swift */,
+				0CDDB116F791665A63B613A9 /* RouteProgressView.swift */,
+				BF791BF676535E8EABD2BB55 /* SharedStore.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		728710BE1455D57A76D5E270 /* Flidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E9F74647AC48534C8484EB26 /* Build configuration list for PBXNativeTarget "Flidget" */;
+			buildPhases = (
+				13F76D385E71FDCF750830F0 /* Sources */,
+				0FB54542457697FC620618BB /* Resources */,
+				930A9D8E601EA5B27A4CD484 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				368B3001E1BD697826677ED2 /* PBXTargetDependency */,
+			);
+			name = Flidget;
+			packageProductDependencies = (
+			);
+			productName = Flidget;
+			productReference = 542EC76FE079B8CCF4665B4D /* Flidget.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C283EC119BD455630D1DE41C /* FlidgetWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0924654A3712C16EE4661D36 /* Build configuration list for PBXNativeTarget "FlidgetWidgetExtension" */;
+			buildPhases = (
+				DA4BCDB5F02C712E59F1BDD2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlidgetWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = FlidgetWidgetExtension;
+			productReference = 57790E4ED26C2D591DBA2C15 /* FlidgetWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3CEB57F4038979230E37DB3B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					728710BE1455D57A76D5E270 = {
+						ProvisioningStyle = Automatic;
+					};
+					C283EC119BD455630D1DE41C = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 093C0B856D6A8EB658AEAA54 /* Build configuration list for PBXProject "Flidget" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 41FA547AFA88B2402AAE3E1A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 32877DEABEAD304F51D5A9B6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				728710BE1455D57A76D5E270 /* Flidget */,
+				C283EC119BD455630D1DE41C /* FlidgetWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0FB54542457697FC620618BB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3A549D60397A6AF684C823C1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		13F76D385E71FDCF750830F0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				31F04CED2204726DD5B195E4 /* ContentView.swift in Sources */,
+				E886FBD5C1C5634662F3CE60 /* FlidgetApp.swift in Sources */,
+				71C03D1F837899E9D143D5A1 /* FlightAPI.swift in Sources */,
+				05BCA60F34602E9F1E2CD490 /* FlightModels.swift in Sources */,
+				98C3033B497420A2B399CB52 /* RouteProgressView.swift in Sources */,
+				A10CF25A3E511BF3C397E447 /* SharedStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA4BCDB5F02C712E59F1BDD2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10868A9BD05E415C1169EAF3 /* FlightAPI.swift in Sources */,
+				1546CA738705F25B696A8EF8 /* FlightModels.swift in Sources */,
+				A3DC1ACBE82D5BC562FD8E78 /* FlightWidget.swift in Sources */,
+				95EEB0F2FED6C945865A7963 /* FlightWidgetBundle.swift in Sources */,
+				3BB6F4E2C771FE004FD65DF2 /* RouteProgressView.swift in Sources */,
+				5F5199F41541CD655D534BFA /* SelectFlightIntent.swift in Sources */,
+				78B60A4A6931122A3B6EDABC /* SharedStore.swift in Sources */,
+				969F19127BE0034DF2B8915E /* WidgetViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		368B3001E1BD697826677ED2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C283EC119BD455630D1DE41C /* FlidgetWidgetExtension */;
+			targetProxy = 5C4BEDAD6712ACBF9B9B2DD1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		06DEAFA2D5203F4A5D1C4FCD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/FlidgetWidget.entitlements;
+				DEVELOPMENT_TEAM = NLCQNNQYMZ;
+				INFOPLIST_FILE = FlidgetWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.naqeeb.flidget.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		50D64F393184F288C5585D1F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		79951649905A7D6FD583F808 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Flidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = NLCQNNQYMZ;
+				INFOPLIST_FILE = Flidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.naqeeb.flidget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A3D5B4EA49AD20C3CE97A690 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Flidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = NLCQNNQYMZ;
+				INFOPLIST_FILE = Flidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.naqeeb.flidget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A557471555ECDBA2A529AEA8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/FlidgetWidget.entitlements;
+				DEVELOPMENT_TEAM = NLCQNNQYMZ;
+				INFOPLIST_FILE = FlidgetWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.naqeeb.flidget.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D5C9F6D08324E60B37C0FA68 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0924654A3712C16EE4661D36 /* Build configuration list for PBXNativeTarget "FlidgetWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A557471555ECDBA2A529AEA8 /* Debug */,
+				06DEAFA2D5203F4A5D1C4FCD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		093C0B856D6A8EB658AEAA54 /* Build configuration list for PBXProject "Flidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D5C9F6D08324E60B37C0FA68 /* Debug */,
+				50D64F393184F288C5585D1F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E9F74647AC48534C8484EB26 /* Build configuration list for PBXNativeTarget "Flidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3D5B4EA49AD20C3CE97A690 /* Debug */,
+				79951649905A7D6FD583F808 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3CEB57F4038979230E37DB3B /* Project object */;
+}
