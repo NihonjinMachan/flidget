@@ -13,8 +13,21 @@ struct FlightWidgetEntryView: View {
                     airline: lookup.airline?.name,
                     current: current,
                     now: entry.date,
+                    updatedAt: entry.fetchedAt,
                     family: family
                 )
+            } else if entry.loading {
+                // App is fetching data for a new flight: show the same loading look
+                // the widget uses on first load.
+                FlightInfoView(
+                    displayNumber: entry.flightNumber ?? "AS673",
+                    airline: placeholderLookup.airline?.name,
+                    current: FlightLookup.placeholderCurrent,
+                    now: entry.date,
+                    updatedAt: entry.fetchedAt,
+                    family: family
+                )
+                .redacted(reason: .placeholder)
             } else if entry.flightNumber != nil {
                 // Tracked flight exists but has no live flight, or the API failed with no cache.
                 UnavailableView()
@@ -33,6 +46,8 @@ struct FlightWidgetEntryView: View {
     }
 }
 
+private let placeholderLookup: FlightLookup = .placeholder
+
 // MARK: - Main content
 
 struct FlightInfoView: View {
@@ -40,6 +55,7 @@ struct FlightInfoView: View {
     let airline: String?
     let current: CurrentFlight
     let now: Date
+    let updatedAt: Date?
     let family: WidgetFamily
 
     private var fraction: Double { current.fraction(at: now) }
@@ -57,19 +73,15 @@ struct FlightInfoView: View {
 
     private var smallLayout: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .center, spacing: 4) {
-                Text(displayNumber)
-                    .font(.system(size: 17, weight: .bold, design: .rounded))
-                Spacer(minLength: 2)
-                Circle()
-                    .fill(statusColor)
-                    .frame(width: 8, height: 8)
-            }
+            Text(displayNumber)
+                .font(.system(size: 17, weight: .bold, design: .rounded))
 
-            Text(airline ?? statusText)
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+            if let airline {
+                Text(airline)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
 
             Spacer(minLength: 4)
 
@@ -88,31 +100,27 @@ struct FlightInfoView: View {
             HStack(spacing: 4) {
                 Text("\(percent)%")
                     .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color.flightGreen)
                 Text(remainingText)
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
         case .landed:
-            Text("Landed")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(Color.flightGreen)
+            if let arrival = current.arrivalTime {
+                Text("Arrives \(FlightFormat.time(arrival, timeZone: destinationTimeZone))")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
         case .scheduled:
             if let departure = current.departureTime {
                 Text("Departs \(FlightFormat.time(departure, timeZone: originTimeZone))")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-            } else {
-                Text("Scheduled")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(.secondary)
             }
         case .unknown:
-            Text("No live data")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(.secondary)
+            EmptyView()
         }
     }
 
@@ -130,7 +138,12 @@ struct FlightInfoView: View {
                         .lineLimit(1)
                 }
                 Spacer(minLength: 6)
-                StatusBadge(text: statusText, color: statusColor)
+                if let updatedAt {
+                    Text("Updated \(FlightFormat.clock(updatedAt))")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
             }
 
             RouteBlock(current: current, fraction: fraction, compact: false, routeHeight: 42)
@@ -169,32 +182,6 @@ struct FlightInfoView: View {
 
     // MARK: Text helpers
 
-    private var statusText: String {
-        switch current.phase {
-        case .inFlight:
-            return "In flight"
-        case .landed:
-            return "Landed"
-        case .scheduled:
-            return "Scheduled"
-        case .unknown:
-            return "No data"
-        }
-    }
-
-    private var statusColor: Color {
-        switch current.phase {
-        case .inFlight:
-            return .flightGreen
-        case .landed:
-            return .flightGreen
-        case .scheduled:
-            return .orange
-        case .unknown:
-            return .secondary
-        }
-    }
-
     private var originTimeZone: TimeZone {
         current.origin?.timeZone ?? .current
     }
@@ -212,16 +199,7 @@ struct FlightInfoView: View {
     }
 
     private var centerCaption: String {
-        switch current.phase {
-        case .inFlight:
-            return remainingText.isEmpty ? "complete" : remainingText
-        case .landed:
-            return "arrived"
-        case .scheduled:
-            return "not departed"
-        case .unknown:
-            return "no live data"
-        }
+        current.phase == .inFlight ? remainingText : ""
     }
 }
 
@@ -267,26 +245,6 @@ struct RouteBlock: View {
 }
 
 // MARK: - Small parts
-
-struct StatusBadge: View {
-    let text: String
-    let color: Color
-
-    var body: some View {
-        HStack(spacing: 4) {
-            Circle()
-                .fill(color)
-                .frame(width: 6, height: 6)
-            Text(text)
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(color)
-                .lineLimit(1)
-        }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(color.opacity(0.14), in: Capsule())
-    }
-}
 
 /// Shown when the flight cannot be tracked: invalid flight number,
 /// no live flight, or the API is down and there is no cached data.

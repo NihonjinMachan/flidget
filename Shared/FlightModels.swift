@@ -101,7 +101,9 @@ extension CurrentFlight {
         switch status?.lowercased() {
         case "landed", "arrived":
             return .landed
-        case "active":
+        case "active", "lost":
+            // "lost" means the plane left receiver coverage. The server still
+            // estimates the position and ETA, so the flight is still in the air.
             return (takeoffAt ?? progress?.takeoffAt) != nil ? .inFlight : .scheduled
         case "scheduled":
             return .scheduled
@@ -163,5 +165,13 @@ enum FlightFormat {
         formatter.timeStyle = .short
         formatter.timeZone = timeZone
         return formatter.string(from: Date(timeIntervalSince1970: epoch))
+    }
+
+    /// 24-hour clock time in the device's time zone, for example "14:05".
+    static func clock(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_GB")
+        formatter.dateFormat = "HH:mm"
+        return formatter.string(from: date)
     }
 }

@@ -96,9 +96,27 @@ struct ContentView: View {
         flightNumber = ""
         fieldFocused = false
         savedFlights = SharedStore.savedFlights
+        SharedStore.setPendingFlight(clean)
         WidgetCenter.shared.reloadAllTimelines()
         showGuide = true
-        _ = clean
+        // Ask for a reload more than once: iOS can drop a single request.
+        Task {
+            for _ in 0..<4 {
+                try? await Task.sleep(for: .seconds(1.2))
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+        }
+        // Fetch the data now so the widget can show it as soon as the app is done.
+        Task {
+            do {
+                let lookup = try await FlightAPI.shared.fetch(flightNumber: clean)
+                SharedStore.saveCachedFlight(CachedFlight(lookup: lookup, fetchedAt: Date()), for: clean)
+            } catch {
+                // The widget will try the request itself when it reloads.
+            }
+            SharedStore.setPendingFlight(nil)
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 
     private func deleteFlights(at offsets: IndexSet) {
