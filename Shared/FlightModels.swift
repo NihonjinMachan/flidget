@@ -75,10 +75,25 @@ struct CurrentFlight: Codable, Hashable {
     let aircraft: Aircraft?
 }
 
+/// Normal schedule for a flight, from the API's "usual" list.
+struct UsualSchedule: Codable, Hashable {
+    let origin: String
+    let dest: String
+    let n: Int?
+    let last: Double?
+    let departsUtcMin: Int?
+    let durationS: Double?
+    /// Days of the week, 0 = Sunday.
+    let days: [Int]?
+}
+
 struct FlightLookup: Codable, Hashable {
     let callsign: String
     let airline: Airline?
     let current: CurrentFlight?
+    var usual: [UsualSchedule]? = nil
+    /// Past flights. The widget uses the newest one to fill in airports and a recent landing.
+    var past: [CurrentFlight]? = nil
 }
 
 struct CachedFlight: Codable, Hashable {
@@ -155,6 +170,82 @@ extension CurrentFlight {
     }
 }
 
+// MARK: - Inferred state (scheduled / landed)
+
+extension FlightLookup {
+    /// The live flight from the API, or a flight inferred from the schedule and past flights.
+    /// The API returns `current: null` between flights, so the app makes its own
+    /// scheduled and recently landed state.
+    func resolvedCurrent(at now: Date = Date()) -> CurrentFlight? {
+        if let current { return current }
+
+        let nowTs = now.timeIntervalSince1970
+
+        // Landed: the latest past flight landed in the last 6 hours.
+        if let lastPast = (past ?? []).compactMap({ flight -> (CurrentFlight, Double)? in
+            guard let landedAt = flight.arrivalTime else { return nil }
+            return (flight, landedAt)
+        }).max(by: { $0.1 < $1.1 })?.0,
+           let landedAt = lastPast.arrivalTime,
+           nowTs >= landedAt,
+           nowTs - landedAt < 6 * 3600 {
+            return CurrentFlight(
+                id: lastPast.id, icao24: lastPast.icao24, callsign: lastPast.callsign ?? callsign,
+                status: "landed", progress: lastPast.progress, origin: lastPast.origin,
+                destination: lastPast.destination, takeoffAt: lastPast.takeoffAt,
+                landingAt: landedAt, eta: lastPast.eta, position: nil, aircraft: lastPast.aircraft
+            )
+        }
+
+        // Scheduled: the next departure from the usual schedule is in the future.
+        guard let schedule = usual?.first(where: { $0.departsUtcMin != nil }),
+              let next = nextDeparture(for: schedule, after: now),
+              next > nowTs
+        else { return nil }
+
+        let pastMatch = (past ?? []).first {
+            $0.origin?.icao == schedule.origin && $0.destination?.icao == schedule.dest
+        } ?? past?.first
+        let origin = pastMatch?.origin ?? inferredAirport(schedule.origin)
+        let destination = pastMatch?.destination ?? inferredAirport(schedule.dest)
+
+        let progress = FlightProgress(
+            elapsedS: nil, takeoffAt: next, totalKm: nil, remainingKm: nil,
+            eta: next + (schedule.durationS ?? 0), etaMethod: nil, positionEstimated: nil
+        )
+        return CurrentFlight(
+            id: nil, icao24: nil, callsign: callsign, status: "scheduled", progress: progress,
+            origin: origin, destination: destination, takeoffAt: nil, landingAt: nil,
+            eta: nil, position: nil, aircraft: nil
+        )
+    }
+
+    private func nextDeparture(for schedule: UsualSchedule, after now: Date) -> Double? {
+        guard let departsMin = schedule.departsUtcMin else { return nil }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        let days = Set(schedule.days ?? [])
+        let allowedDays = days.isEmpty ? Set(0...6) : days
+
+        let today = calendar.startOfDay(for: now)
+        for offset in 0..<8 {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
+            // Calendar weekday is 1 = Sunday; the API uses 0 = Sunday.
+            let weekday = calendar.component(.weekday, from: day) - 1
+            guard allowedDays.contains(weekday) else { continue }
+            guard let departure = calendar.date(byAdding: .minute, value: departsMin, to: day) else { continue }
+            if departure.timeIntervalSince(now) > 0 {
+                return departure.timeIntervalSince1970
+            }
+        }
+        return nil
+    }
+
+    private func inferredAirport(_ icao: String) -> Airport {
+        Airport(code: icao, icao: icao, iata: nil, name: nil, city: nil, country: nil, lat: 0, lon: 0, tz: nil)
+    }
+}
+
 // MARK: - Formatting helpers
 
 enum FlightFormat {
@@ -165,6 +256,22 @@ enum FlightFormat {
         formatter.timeStyle = .short
         formatter.timeZone = timeZone
         return formatter.string(from: Date(timeIntervalSince1970: epoch))
+    }
+
+    /// Short weekday and date in the given time zone, for example "Mon, Dec 21".
+    static func dayDate(_ epoch: Double, timeZone: TimeZone) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "EEE, MMM d"
+        formatter.timeZone = timeZone
+        return formatter.string(from: Date(timeIntervalSince1970: epoch))
+    }
+
+    /// True when the epoch falls on the same calendar day as `date` in the given time zone.
+    static func isSameDay(_ epoch: Double, as date: Date, timeZone: TimeZone) -> Bool {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        return calendar.isDate(Date(timeIntervalSince1970: epoch), inSameDayAs: date)
     }
 
     /// 24-hour clock time in the device's time zone, for example "14:05".

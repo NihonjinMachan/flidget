@@ -33,7 +33,7 @@ struct FlightTimelineProvider: AppIntentTimelineProvider {
 
         // Ask for a new entry sooner while a flight is in the air.
         let minutes: Int
-        switch entry.lookup?.current?.phase {
+        switch entry.lookup?.resolvedCurrent(at: now)?.phase {
         case .inFlight:
             minutes = 15
         case .landed:
