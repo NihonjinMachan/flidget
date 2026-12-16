@@ -3,6 +3,8 @@ import SwiftUI
 extension Color {
     static let flightGreen = Color(red: 0.13, green: 0.72, blue: 0.38)
     static let flightAmber = Color(red: 0.95, green: 0.62, blue: 0.15)
+    /// Matches the turquoise of the app icon.
+    static let flightTurquoise = Color(red: 0.09, green: 0.77, blue: 0.71)
 }
 
 /// Draws a route arc from departure to destination.

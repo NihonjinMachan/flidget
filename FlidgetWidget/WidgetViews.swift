@@ -7,7 +7,7 @@ struct FlightWidgetEntryView: View {
 
     var body: some View {
         Group {
-            if let lookup = entry.lookup, let number = entry.flightNumber, let current = lookup.current {
+            if let lookup = entry.lookup, let number = entry.flightNumber, let current = lookup.resolvedCurrent(at: entry.date) {
                 FlightInfoView(
                     displayNumber: lookup.airline?.flight ?? number,
                     airline: lookup.airline?.name,
@@ -62,10 +62,22 @@ struct FlightInfoView: View {
     private var percent: Int { Int((fraction * 100).rounded()) }
 
     var body: some View {
-        if family == .systemSmall {
-            smallLayout
-        } else {
-            mediumLayout
+        switch current.phase {
+        case .scheduled, .landed:
+            StatusTextView(
+                displayNumber: displayNumber,
+                airline: airline,
+                current: current,
+                now: now,
+                updatedAt: updatedAt,
+                family: family
+            )
+        default:
+            if family == .systemSmall {
+                smallLayout
+            } else {
+                mediumLayout
+            }
         }
     }
 
@@ -203,6 +215,139 @@ struct FlightInfoView: View {
     }
 }
 
+// MARK: - Status text (scheduled / landed)
+
+/// Text-only layout for a flight that has not taken off yet or has already landed.
+struct StatusTextView: View {
+    let displayNumber: String
+    let airline: String?
+    let current: CurrentFlight
+    let now: Date
+    let updatedAt: Date?
+    let family: WidgetFamily
+
+    private var isScheduled: Bool { current.phase == .scheduled }
+
+    private var iconTint: Color { isScheduled ? .flightAmber : .flightGreen }
+
+    private var routeText: String {
+        if family == .systemSmall {
+            return "\(current.origin?.code ?? "—") → \(current.destination?.code ?? "—")"
+        }
+        return "\(mediumAirport(current.origin)) → \(mediumAirport(current.destination))"
+    }
+
+    /// City name and code for the medium view, for example "Edmonton YEG".
+    private func mediumAirport(_ airport: Airport?) -> String {
+        guard let airport else { return "—" }
+        let place = airport.city ?? airport.name
+        guard let place, !place.isEmpty else { return airport.code }
+        return "\(place) \(airport.code)"
+    }
+
+    private var statusMessage: String {
+        let originZone = current.origin?.timeZone ?? .current
+        let destinationZone = current.destination?.timeZone ?? .current
+
+        if isScheduled {
+            guard let departure = current.departureTime else { return "Scheduled to depart" }
+            let time = FlightFormat.time(departure, timeZone: originZone)
+            if FlightFormat.isSameDay(departure, as: now, timeZone: originZone) {
+                return "Scheduled to depart at \(time)"
+            }
+            let dayDate = FlightFormat.dayDate(departure, timeZone: originZone)
+            return "Scheduled to depart on \(dayDate) at \(time)"
+        } else {
+            guard let arrival = current.arrivalTime else { return "Landed" }
+            return "Landed at \(FlightFormat.time(arrival, timeZone: destinationZone))"
+        }
+    }
+
+    var body: some View {
+        if family == .systemSmall {
+            smallLayout
+        } else {
+            mediumLayout
+        }
+    }
+
+    private var smallLayout: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Image(systemName: "airplane")
+                .font(.title3)
+                .foregroundStyle(iconTint)
+
+            Spacer(minLength: 0)
+
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(displayNumber)
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                if let airline {
+                    Text(airline)
+                        .font(.system(size: 11))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+            }
+
+            Text(routeText)
+                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+
+            Text(statusMessage)
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+                .lineLimit(3)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var mediumLayout: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .center, spacing: 6) {
+                Image(systemName: "airplane")
+                    .font(.title3)
+                    .foregroundStyle(iconTint)
+                Spacer(minLength: 6)
+                if let updatedAt {
+                    Text("Updated \(FlightFormat.clock(updatedAt))")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+            }
+
+            Spacer(minLength: 0)
+
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(displayNumber)
+                    .font(.system(size: 19, weight: .bold, design: .rounded))
+                if let airline {
+                    Text(airline)
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+            }
+
+            Text(routeText)
+                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+
+            Text(statusMessage)
+                .font(.system(size: 13))
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 // MARK: - Route block (airport codes + arrow line + city names)
 
 struct RouteBlock: View {
@@ -273,7 +418,7 @@ struct MessageView: View {
         VStack(alignment: .leading, spacing: 8) {
             Image(systemName: "airplane")
                 .font(.title3)
-                .foregroundStyle(.tint)
+                .foregroundStyle(Color.flightTurquoise)
             Spacer(minLength: 0)
             Text(title)
                 .font(.system(size: 16, weight: .bold, design: .rounded))
