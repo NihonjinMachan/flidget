@@ -4,7 +4,7 @@ import Foundation
 enum SharedStore {
     static let appGroupID = "group.com.naqeeb.flidget"
 
-    private static let savedKey = "savedFlightNumbers"
+    private static let trackedKey = "trackedFlight"
     private static let cacheKey = "cachedFlights"
     private static let pendingKey = "pendingFlight"
     private static let pendingAtKey = "pendingFlightAt"
@@ -14,28 +14,23 @@ enum SharedStore {
         UserDefaults(suiteName: appGroupID) ?? .standard
     }
 
-    // MARK: Saved flight numbers
+    // MARK: Latest searched flight
 
-    static var savedFlights: [String] {
-        defaults.stringArray(forKey: savedKey) ?? []
+    /// The flight number from the latest search in the app.
+    static var trackedFlight: String? {
+        defaults.string(forKey: trackedKey)
     }
 
     @discardableResult
-    static func addFlight(_ number: String) -> String? {
+    static func setTrackedFlight(_ number: String) -> String? {
         guard let clean = FlightAPI.normalize(number) else { return nil }
-        var list = savedFlights
-        if !list.contains(clean) {
-            list.insert(clean, at: 0)
-            defaults.set(list, forKey: savedKey)
-            defaults.synchronize()
-        }
+        defaults.set(clean, forKey: trackedKey)
+        defaults.synchronize()
         return clean
     }
 
-    static func removeFlight(_ number: String) {
-        var list = savedFlights
-        list.removeAll { $0 == number }
-        defaults.set(list, forKey: savedKey)
+    static func clearTrackedFlight() {
+        defaults.removeObject(forKey: trackedKey)
         defaults.synchronize()
     }
 
@@ -105,5 +100,10 @@ enum SharedStore {
             defaults.set(data, forKey: cacheKey)
             defaults.synchronize()
         }
+    }
+
+    static func clearCache() {
+        defaults.removeObject(forKey: cacheKey)
+        defaults.synchronize()
     }
 }

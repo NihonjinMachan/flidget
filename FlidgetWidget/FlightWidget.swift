@@ -10,7 +10,7 @@ struct FlightEntry: TimelineEntry {
     var loading: Bool = false
 }
 
-struct FlightTimelineProvider: AppIntentTimelineProvider {
+struct FlightTimelineProvider: TimelineProvider {
     func placeholder(in context: Context) -> FlightEntry {
         FlightEntry(
             date: Date(),
@@ -20,16 +20,26 @@ struct FlightTimelineProvider: AppIntentTimelineProvider {
         )
     }
 
-    func snapshot(for configuration: SelectFlightIntent, in context: Context) async -> FlightEntry {
+    func getSnapshot(in context: Context, completion: @escaping (FlightEntry) -> Void) {
         if context.isPreview {
-            return placeholder(in: context)
+            completion(placeholder(in: context))
+            return
         }
-        return await makeEntry(for: configuration, at: Date())
+        Task {
+            completion(await makeEntry(at: Date()))
+        }
     }
 
-    func timeline(for configuration: SelectFlightIntent, in context: Context) async -> Timeline<FlightEntry> {
+    func getTimeline(in context: Context, completion: @escaping (Timeline<FlightEntry>) -> Void) {
+        Task {
+            let timeline = await timeline()
+            completion(timeline)
+        }
+    }
+
+    private func timeline() async -> Timeline<FlightEntry> {
         let now = Date()
-        let entry = await makeEntry(for: configuration, at: now)
+        let entry = await makeEntry(at: now)
 
         // Ask for a new entry sooner while a flight is in the air.
         let minutes: Int
@@ -47,21 +57,8 @@ struct FlightTimelineProvider: AppIntentTimelineProvider {
         return Timeline(entries: [entry], policy: .after(next))
     }
 
-    private func makeEntry(for configuration: SelectFlightIntent, at date: Date) async -> FlightEntry {
-        let saved = SharedStore.savedFlights
-        // The widget can keep a flight that was picked before it was deleted.
-        // If that flight is no longer saved, use the newest saved flight instead.
-        let configured = configuration.flight?.number
-        let number: String?
-        if saved.isEmpty {
-            number = nil
-        } else if let configured, saved.contains(configured) {
-            number = configured
-        } else {
-            number = saved.first
-        }
-
-        guard let number else {
+    private func makeEntry(at date: Date) async -> FlightEntry {
+        guard let number = SharedStore.trackedFlight else {
             return FlightEntry(date: date, flightNumber: nil, lookup: nil, fetchedAt: nil)
         }
 
@@ -105,7 +102,7 @@ struct FlightWidget: Widget {
     let kind = "FlightWidget"
 
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: kind, intent: SelectFlightIntent.self, provider: FlightTimelineProvider()) { entry in
+        StaticConfiguration(kind: kind, provider: FlightTimelineProvider()) { entry in
             FlightWidgetEntryView(entry: entry)
         }
         .configurationDisplayName("Flidget")
