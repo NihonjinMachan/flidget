@@ -14,7 +14,6 @@
 		31F04CED2204726DD5B195E4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2CEEE8C17107C2F9B4092E2 /* ContentView.swift */; };
 		3A549D60397A6AF684C823C1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 265BA62A2A3BC681A1F4EF4B /* Assets.xcassets */; };
 		3BB6F4E2C771FE004FD65DF2 /* RouteProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDDB116F791665A63B613A9 /* RouteProgressView.swift */; };
-		5F5199F41541CD655D534BFA /* SelectFlightIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5A25D337EB36FC03F84EAC /* SelectFlightIntent.swift */; };
 		71C03D1F837899E9D143D5A1 /* FlightAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44AF1D6890110C27C4BB92DB /* FlightAPI.swift */; };
 		78B60A4A6931122A3B6EDABC /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF791BF676535E8EABD2BB55 /* SharedStore.swift */; };
 		95EEB0F2FED6C945865A7963 /* FlightWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B697B84F91BB581BB17326B /* FlightWidgetBundle.swift */; };
@@ -22,7 +21,9 @@
 		98C3033B497420A2B399CB52 /* RouteProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CDDB116F791665A63B613A9 /* RouteProgressView.swift */; };
 		A10CF25A3E511BF3C397E447 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF791BF676535E8EABD2BB55 /* SharedStore.swift */; };
 		A3DC1ACBE82D5BC562FD8E78 /* FlightWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEB1EBA102B3217B5CDA621E /* FlightWidget.swift */; };
+		BD5DA2203496058375403B3F /* countries.bin in Resources */ = {isa = PBXBuildFile; fileRef = 7A3DEB36B1678EE1411F376B /* countries.bin */; };
 		E886FBD5C1C5634662F3CE60 /* FlidgetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2863CE26F8FC1BBB6FB5C225 /* FlidgetApp.swift */; };
+		EBFA888F789761814E5B3B02 /* GlobeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2EA4D6B4C057E9F2D32F2C2 /* GlobeView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -59,15 +60,24 @@
 		542EC76FE079B8CCF4665B4D /* Flidget.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Flidget.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		57790E4ED26C2D591DBA2C15 /* FlidgetWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FlidgetWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5CB778E976498BBC84159863 /* FlightModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightModels.swift; sourceTree = "<group>"; };
+		7A3DEB36B1678EE1411F376B /* countries.bin */ = {isa = PBXFileReference; lastKnownFileType = archive.macbinary; path = countries.bin; sourceTree = "<group>"; };
 		7BD4CE6C24391E9E49E9D073 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AEB1EBA102B3217B5CDA621E /* FlightWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightWidget.swift; sourceTree = "<group>"; };
+		B2EA4D6B4C057E9F2D32F2C2 /* GlobeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeView.swift; sourceTree = "<group>"; };
 		BF791BF676535E8EABD2BB55 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
 		DDF9316EF0ACDD0329C1C38B /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
 		E2CEEE8C17107C2F9B4092E2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		ED5A25D337EB36FC03F84EAC /* SelectFlightIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectFlightIntent.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		0BD62394DF5CE339AAAAE9F9 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7A3DEB36B1678EE1411F376B /* countries.bin */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		32877DEABEAD304F51D5A9B6 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -93,7 +103,9 @@
 				265BA62A2A3BC681A1F4EF4B /* Assets.xcassets */,
 				E2CEEE8C17107C2F9B4092E2 /* ContentView.swift */,
 				2863CE26F8FC1BBB6FB5C225 /* FlidgetApp.swift */,
+				B2EA4D6B4C057E9F2D32F2C2 /* GlobeView.swift */,
 				7BD4CE6C24391E9E49E9D073 /* Info.plist */,
+				0BD62394DF5CE339AAAAE9F9 /* Resources */,
 			);
 			path = Flidget;
 			sourceTree = "<group>";
@@ -104,7 +116,6 @@
 				AEB1EBA102B3217B5CDA621E /* FlightWidget.swift */,
 				1B697B84F91BB581BB17326B /* FlightWidgetBundle.swift */,
 				523AA6D019977E252FA3AB4D /* Info.plist */,
-				ED5A25D337EB36FC03F84EAC /* SelectFlightIntent.swift */,
 				DDF9316EF0ACDD0329C1C38B /* WidgetViews.swift */,
 			);
 			path = FlidgetWidget;
@@ -204,6 +215,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3A549D60397A6AF684C823C1 /* Assets.xcassets in Resources */,
+				BD5DA2203496058375403B3F /* countries.bin in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -218,6 +230,7 @@
 				E886FBD5C1C5634662F3CE60 /* FlidgetApp.swift in Sources */,
 				71C03D1F837899E9D143D5A1 /* FlightAPI.swift in Sources */,
 				05BCA60F34602E9F1E2CD490 /* FlightModels.swift in Sources */,
+				EBFA888F789761814E5B3B02 /* GlobeView.swift in Sources */,
 				98C3033B497420A2B399CB52 /* RouteProgressView.swift in Sources */,
 				A10CF25A3E511BF3C397E447 /* SharedStore.swift in Sources */,
 			);
@@ -232,7 +245,6 @@
 				A3DC1ACBE82D5BC562FD8E78 /* FlightWidget.swift in Sources */,
 				95EEB0F2FED6C945865A7963 /* FlightWidgetBundle.swift in Sources */,
 				3BB6F4E2C771FE004FD65DF2 /* RouteProgressView.swift in Sources */,
-				5F5199F41541CD655D534BFA /* SelectFlightIntent.swift in Sources */,
 				78B60A4A6931122A3B6EDABC /* SharedStore.swift in Sources */,
 				969F19127BE0034DF2B8915E /* WidgetViews.swift in Sources */,
 			);
